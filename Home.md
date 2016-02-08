@@ -2,7 +2,7 @@
 
 * The line editor is modal, and starts in insert mode by default. `^N` triggers navigation mode, `Tab` triggers completion, `Esc` triggers vi-like command mode (very incomplete). The insert mode is emacs-like. See `keyBindings` in [edit/bind.go](https://github.com/elves/elvish/blob/master/edit/bind.go) for the default binding table (sorry).
 
-* Use `bind key function` to add a keybinding. `key` looks like `Ctrl-Left`. `function` is either the name of a builtin (see `builtins` in [edit/builtins.go](https://github.com/elves/elvish/blob/master/edit/builtins.go); read "dot" as "cursor"), or an elvish function. For instance, to make `Ctrl-L` move the cursor to the right, use `bind Ctrl-L move-dot-right`. To make it clear the screen, use `bind Ctrl-L { clear }`.
+* Use `bind key function` to add a keybinding. `key` looks like `Ctrl-Left`. `function` is either the name of a builtin (see `builtins` in [edit/builtins.go](https://github.com/elves/elvish/blob/master/edit/builtins.go); read "dot" as "cursor"), or an elvish function. For instance, to make `Ctrl-L` move the cursor to the right, use `bind Ctrl-L move-dot-right`. To make it clear the screen, use `bind Ctrl-L { clear > /dev/tty }`.
 
 * Define functions using `fn name { body }`. The space after the opening brace is required. Use `$@` to refer to the argument list. For instance, `fn l { ls --color=auto $@ }` is like `alias l='ls --color=auto'` in bash/zsh. `alias` may eventually be supported to save some typing.
 
