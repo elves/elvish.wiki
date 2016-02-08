@@ -15,3 +15,5 @@
  ```
 fn issue [x]{ echo `curl -s https://api.github.com/repos/elves/elvish/issues/$x | from-json`[body] }
 ```
+
+* There is a builtin directory history list. Use `dirs` to show all directories you have visited. `jump substring` jumps to the directory containing `substring` with the highest score.
