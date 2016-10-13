@@ -62,3 +62,39 @@ Examples:
 6. `try fail bad; except e; fail worse; finally fail worst; tried` throws `worst`.
 
 ## begin
+
+# Builtin functions
+
+In function usages, a trailing `?` represents an optional argument.
+
+## Functions that take an optional input argument
+
+Builtin functions like `count` take an optional input argument. This means that if an "input argument" is given, it applies to its elemnts. Otherwise it applies to inputs. For instance:
+
+```
+put lorem ipsum | count # 2
+count [lorem ipsum] # 2
+```
+
+You should not abuse the latter form by writing `count [(...)]`, this is equivalent to `... | count`, which is much clearer. Note that when giving inputs as an argument, it should be contained in a list: `count lorem ipsum` is wrong.
+
+## count
+
+```
+count input-list?
+```
+
+Count the number of inputs.
+
+## each
+
+```
+each f input-list?
+```
+
+Calls `f` to all inputs. Examples:
+
+```
+range 5 8 | each [x]{ ^ $x 2 } # 25 36 49
+each [x]{ put $x[:3] } [lorem ipsum] # lor ips
+```
