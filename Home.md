@@ -1,8 +1,8 @@
 This is a temporary home for elvish snippets. One-liners can go in this page directly. More complex scripts should be links.
 
-# Setting title
+# Setting title of terminal window
 
-Use the following to set window titles automatically:
+Use the following to the window title of terminal window automatically:
 
 ```sh
 fn set-title { print "\e]2;"$0"\e\\" }
