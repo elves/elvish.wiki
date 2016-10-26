@@ -12,7 +12,7 @@ le:after-readline=[ { set-title (echo $0 | sed 's/[ \t].*//') } ]
 
 Note that in tmux, this will set the pane title instead of window name, which is not shown by default. To show the pane title, add the following to your `.tmux.conf`:
 
-```
+```tmux
 setw -g window-status-format "#I:#T#F"
 setw -g window-status-current-format "#I:#T#F"
 ```
