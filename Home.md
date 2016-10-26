@@ -1,11 +1,18 @@
 This is a temporary home for elvish snippets. One-liners can go in this page directly. More complex scripts should be links.
 
-# Setting window title in tmux
+# Setting title
 
-Tmux users will notice that the window title is always "elvish", even if you are executing another program. Use the following to set window titles automatically:
+Use the following to set window titles automatically:
 
 ```sh
-fn set-title { print "\ek"$0"\e\\" }
+fn set-title { print "\e]2;"$0"\e\\" }
 le:before-readline=[ { set-title elvish > /dev/tty } ]
-le:after-readline=[ { set-title $0 } ]
+le:after-readline=[ { set-title (echo $0 | sed 's/[ \t].*//') } ]
+```
+
+Note that in tmux, this will set the pane title instead of window name, which is not shown by default. To show the pane title, add the following to your `.tmux.conf`:
+
+```
+setw -g window-status-format "#I:#T#F"
+setw -g window-status-current-format "#I:#T#F"
 ```
