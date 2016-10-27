@@ -1,3 +1,5 @@
+Release note for 0.6:
+
 # Breaking changes
 
 * The default database file is now `~/.elvish/.db` instead of `~/.elvish/db`.
