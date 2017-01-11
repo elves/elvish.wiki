@@ -1,4 +1,4 @@
-WIP.
+This specification is constructed in an event-triggered way. Whenever someone asks me a question, I will explain and then formalize the explanation into part of this specification. So the best way to get me to write more spec is to ask questions on one of discussion channels (see README)!
 
 # Control structures
 
