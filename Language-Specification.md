@@ -67,16 +67,49 @@ Examples:
 
 In function usages, a trailing `?` represents an optional argument.
 
-## Functions that take an optional input argument
+## Some functions can take input from either pipe or argument
 
-Builtin functions like `count` take an optional input argument. This means that if an "input argument" is given, it applies to its elemnts. Otherwise it applies to inputs. For instance:
+Some builtin functions like `count` and `each` can take input in two ways:
 
-```
-put lorem ipsum | count # 2
-count [lorem ipsum] # 2
-```
+1. From pipe:
 
-You should not abuse the latter form by writing `count [(...)]`, this is equivalent to `... | count`, which is much clearer. Note that when giving inputs as an argument, it should be contained in a list: `count lorem ipsum` is wrong.
+    ```
+    ~> put lorem ipsum | count
+    2
+    ~> put 10 100 | each { + 1 $0 }
+    ▶ 11
+    ▶ 101
+    ```
+
+    Byte pipes are also possible; one line becomes one input:
+
+    ```
+    ~> echo "a\nb\nc" | count
+    ▶ 3
+    ```
+
+1. From argument:
+
+    ```
+    ~> count [lorem ipsum]
+    2
+    ~> each { + 1 $0 } [10 100]
+    ▶ 11
+    ▶ 101
+    ```
+
+    Strings, and in future, other sequence types are also possible:
+
+    ```
+    ~> count lorem
+    ▶ 5
+    ```
+
+You should prefer the first form, unless using it requires explicit `put` commands. Avoid `count [(some-command)]` or `each some-func [(some-command)]`; they are, most of the time, equivalent to `some-command | count` or `some-command | each some-func`.
+
+Such commands can be recognized in their specifications in that they take a trailing optional input list, written as `input-list?`.
+
+**Rationale**. An alternative way to design this is to make (say) `count` take an arbitrary number of arguments, and count its arguments; when there is 0 argument, count inputs. However, this leads to problems in code like `count *`; the intention is clearly to count the number of files in the current directory, but when the current directory is empty, `count` will wait for inputs. Hence it is required to put the input in a list: `count [*]` unambiguously supplies input in the argument, even if there is no file.
 
 ## count
 
@@ -86,15 +119,35 @@ count input-list?
 
 Count the number of inputs.
 
+Examples:
+
+```
+~> count lorem
+▶ 5
+~> count [lorem ipsum]
+▶ 2
+~> range 100 | count
+▶ 100
+~> seq 100 | count
+▶ 100
+```
+
 ## each
 
 ```
 each f input-list?
 ```
 
-Calls `f` to all inputs. Examples:
+Calls `f` on all inputs.
+
+Examples:
 
 ```
-range 5 8 | each [x]{ ^ $x 2 } # 25 36 49
-each [x]{ put $x[:3] } [lorem ipsum] # lor ips
+~> range 5 8 | each [x]{ ^ $x 2 }
+▶ 25
+▶ 36
+▶ 49
+~> each [x]{ put $x[:3] } [lorem ipsum]
+▶ lor
+▶ ips
 ```
