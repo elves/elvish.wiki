@@ -67,7 +67,7 @@ Examples:
 
 If you put `.elv` files under `~/.elvish` (**NOTE**: this will likely change to `~/.elvish/lib`), they become modules. File `~/.elvish/a.elv` is the source file for module `a`. Modules can be loaded using the `use` command. A `use` command creates a namespace for this module and executes its source.
 
-```
+```sh
 ~/.elvish> cat a.elv
 echo "mod a loading"
 fn f {
@@ -91,7 +91,7 @@ Some builtin functions like `count` and `each` can take input in two ways:
 
 1. From pipe:
 
-    ```
+    ```sh
     ~> put lorem ipsum | count
     2
     ~> put 10 100 | each { + 1 $0 }
@@ -101,14 +101,14 @@ Some builtin functions like `count` and `each` can take input in two ways:
 
     Byte pipes are also possible; one line becomes one input:
 
-    ```
+    ```sh
     ~> echo "a\nb\nc" | count
     ▶ 3
     ```
 
 1. From argument:
 
-    ```
+    ```sh
     ~> count [lorem ipsum]
     2
     ~> each { + 1 $0 } [10 100]
@@ -118,7 +118,7 @@ Some builtin functions like `count` and `each` can take input in two ways:
 
     Strings, and in future, other sequence types are also possible:
 
-    ```
+    ```sh
     ~> count lorem
     ▶ 5
     ```
@@ -160,7 +160,7 @@ Calls `f` on all inputs.
 
 Examples:
 
-```
+```sh
 ~> range 5 8 | each [x]{ ^ $x 2 }
 ▶ 25
 ▶ 36
