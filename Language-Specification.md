@@ -63,6 +63,24 @@ Examples:
 
 ## begin
 
+# Modules
+
+If you put `.elv` files under `~/.elvish` (**NOTE**: this will likely change to `~/.elvish/lib`), they become modules. File `~/.elvish/a.elv` is the source file for module `a`. Modules can be loaded using the `use` command. A `use` command creates a namespace for this module and executes its source.
+
+```
+~/.elvish> cat a.elv
+echo "mod a loading"
+fn f {
+  echo "f from mod a"
+}
+~/.elvish> use a
+mod a loading
+~/.elvish> a:f
+f from mod a
+```
+
+Muti-level modules are also supported. For instance, `~/.elvish/a/b.elv` is the source file for module `a:b`.
+
 # Builtin functions
 
 In function usages, a trailing `?` represents an optional argument.
