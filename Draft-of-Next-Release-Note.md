@@ -6,4 +6,4 @@ Release note for 0.6:
 
 # Breaking changes
 
-* The default database file is now `~/.elvish/.db` instead of `~/.elvish/db`.
+* The `use` builtin now looks for modules under `~/.elvish/lib` instead of `~/.elvish`.
