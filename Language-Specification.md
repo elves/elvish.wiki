@@ -46,7 +46,7 @@ When there is no match, an error is thrown.
 
 Wildcards can be **modified** by indexing, e.g. `*[all]`. The modifiers are:
 
-* `all` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf ax.conf`.
+* `include-hidden` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf ax.conf`.
 
   It only changes the wildcard it immediately follows. For instance, `*[all]/*.conf` matches `d/ax.conf .d2/ax.conf`, but not `d/.x.conf .d2/.x.conf`.
 
