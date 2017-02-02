@@ -2,6 +2,16 @@ This specification is incomplete.
 
 Whenever you ask me a question, I will first explain in a plain way to you, and then in a formal way here. (I call this "event-triggered specification writing".) So to have spec, ask me more questions!
 
+# Literal syntax
+
+## String literals
+
+* Everything inside **single quotes** represent themselves. For instance, `'*\'` evaluates to `*\`. To write a single quote, double it: `'it''s'` evaluates to `it's`.
+
+* Within **double quotes**, there are **C-like** escape sequences starting with `\`. For instance, `"\n"` evaluates to a newline; `"\\"` evaluates to a backslash; `"\*"` is a syntax error because stars do not need escaping in double quotes.
+
+  There is no interpolation in double quotes. For instance, `"$USER"` evaluates to the string `$USER`
+
 # Control structures
 
 Due to restrictions of the shell syntax, keywords for control structures must appear at the beginning of a command invocation. For instance, in
