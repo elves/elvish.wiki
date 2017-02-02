@@ -32,7 +32,7 @@ d/
 
 Elvish supports the following wildcards:
 
-* `?` matches an arbitrary single character, e.g. `?.cc` matches `a.cc`;
+* `?` matches one arbitrary character, e.g. `?.cc` matches `a.cc`;
 
 * `*` matches any number of arbitrary characters except `/`, e.g. `*.cc` matches `a.cc foo.cc`;
 
