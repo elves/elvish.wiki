@@ -12,6 +12,48 @@ Whenever you ask me a question, I will explain to you, and then here (more forma
 
   There is no interpolation in double quotes. For instance, `"$USER"` evaluates to the string `$USER`
 
+# Wildcards
+
+We will use this directory tree in examples:
+
+```
+.x.conf
+a.cc
+ax.conf
+foo.cc
+d/
+|__ .x.conf
+|__ ax.conf
+|__ y.cc
+.d2/
+|__ .x.conf
+|__ ax.conf
+```
+
+Elvish supports the following wildcards:
+
+* `?` matches an arbitrary single character, e.g. `?.cc` matches `a.cc`;
+
+* `*` matches any number of arbitrary characters except `/`, e.g. `*.cc` matches `a.cc foo.cc`;
+
+* `**` matches any number of arbitrary characters, e.g. `**.cc` matches `a.cc foo.cc b/y.cc`.
+
+None of them matches `.` at the beginning of filenames by default, e.g. `?x.conf` does not match `.x.conf`, `d/*.conf` does not match `d/.x.conf` and neither does `**.conf` match `d/.x.conf`.
+
+When there is no match, an error is thrown.
+
+## Modifiers
+
+Wildcards can be **modified** by indexing, e.g. `*[all]`. The modifiers are:
+
+* `all` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf ax.conf`.
+
+  It only changes the wildcard it immediately follows. For instance, `*[all]/*.conf` matches `d/ax.conf .d2/ax.conf`, but not `d/.x.conf .d2/.x.conf`.
+
+* `nomatch-ok` tells elvish not to fail when there is no match for the wildcard pattern. For instance, `put bad*` will be an error, but `put bad*[nomatch-ok]` does exactly nothing.
+
+  When there are multiple wildcards in the entire pattern, like `*/*.cpp`, you can add `[nomatch-ok]` to any of the wildcards, and the effect is the same.
+
 # Control structures
 
 Due to restrictions of the shell syntax, keywords for control structures must appear at the beginning of a command invocation. For instance, in
