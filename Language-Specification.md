@@ -67,17 +67,17 @@ Examples:
 
 # Modules
 
-If you put `.elv` files under `~/.elvish` (**NOTE**: this will likely change to `~/.elvish/lib`), they become modules. File `~/.elvish/a.elv` is the source file for module `a`. Modules can be loaded using the `use` command. A `use` command creates a namespace for this module and executes its source.
+To have reusable modules, put them under `~/.elvish/lib`. To load them, use `use`. Modules are executed in its own namespace. Example:
 
 ```sh
-~/.elvish> cat a.elv
+~> cat ~/.elvish/lib/a.elv
 echo "mod a loading"
 fn f {
   echo "f from mod a"
 }
-~/.elvish> use a
+~> use a
 mod a loading
-~/.elvish> a:f
+~> a:f
 f from mod a
 ```
 
