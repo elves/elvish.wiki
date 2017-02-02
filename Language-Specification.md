@@ -162,15 +162,15 @@ Examples:
 ▶ 100
 ```
 
+Etymology: English.
+
 ## each
 
 ```
 each f input-list?
 ```
 
-Calls `f` on all inputs.
-
-Examples:
+Calls `f` on all inputs. Examples:
 
 ```sh
 ~> range 5 8 | each [x]{ ^ $x 2 }
@@ -181,3 +181,32 @@ Examples:
 ▶ lor
 ▶ ips
 ```
+
+Etymology: Various functional programming languages.
+
+## echo
+
+```
+echo x y z ...
+```
+
+Print all arguments and a newline. Arguments are separated by a space when printed.
+
+Examples:
+
+```sh
+~> echo Hello   elvish
+Hello elvish
+~> echo "Hello   elvish"
+Hello   elvish
+```
+
+Notes: The `echo` builtin does not treat `-e` or `-n` specially. For instance, `echo -n` just prints `-n`. Use double-quoted strings to print special characters, and `print` to not have a newline.
+
+Etymology: sh.
+
+## print
+
+Like `echo`, just without the newline.
+
+Etymology: Perl and zsh.
