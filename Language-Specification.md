@@ -1,6 +1,6 @@
 This specification is incomplete.
 
-Whenever you ask me a question, I will first explain in a plain way to you, and then in a formal way here. (I call this "event-triggered specification writing".) So to have spec, ask me more questions!
+Whenever you ask me a question, I will explain to you, and then here (more formally). So to have more spec, ask me more questions!
 
 # Literal syntax
 
