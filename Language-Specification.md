@@ -1,4 +1,6 @@
-This specification is constructed in an event-triggered way. Whenever someone asks me a question, I will explain and then formalize the explanation into part of this specification. So the best way to get me to write more spec is to ask questions on one of discussion channels (see README)!
+This specification is incomplete.
+
+Whenever you ask me a question, I will first explain in a plain way to you, and then in a formal way here. (I call this "event-triggered specification writing".) So to have spec, ask me more questions!
 
 # Control structures
 
