@@ -207,6 +207,24 @@ Such commands can be recognized in their specifications in that they take a trai
 
 **Rationale**. An alternative way to design this is to make (say) `count` take an arbitrary number of arguments, and count its arguments; when there is 0 argument, count inputs. However, this leads to problems in code like `count *`; the intention is clearly to count the number of files in the current directory, but when the current directory is empty, `count` will wait for inputs. Hence it is required to put the input in a list: `count [*]` unambiguously supplies input in the argument, even if there is no file.
 
+## constantly
+
+```
+constantly a b c ...
+```
+
+Takes any number of arguments `a b c ...`, and outputs a function `f`. The function takes no arguments and outputs `a b c ...`. Examples:
+
+```
+~> f=(constantly a b c)
+~> $f
+▶ a
+▶ b
+▶ c
+```
+
+Etymology: Clojure.
+
 ## count
 
 ```
