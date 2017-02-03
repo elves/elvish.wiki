@@ -76,6 +76,82 @@ Wildcards can be **modified** by indexing, e.g. `*[mod1 mod2]`. Possible modifie
 
   When there are multiple wildcards in the entire pattern, like `*/*.cpp`, you can add `[nomatch-ok]` to any of the wildcards, and the effect is the same.
 
+# Assignment
+
+There are two forms for assignment:
+
+* The compact form: `x=1`.
+
+  * There shall be no space around `=`.
+
+  * You can have multiple variables on the left hand, like `{x y}=(put 1 2)`.
+
+  * You can also have multiple assignments in one command, like `x=1 y=2 {foo bar}=(put lorem ipsum)`. 
+
+* The spacey form: `x = 1`.
+
+  * Spaces are required before *and* after `=`.
+
+  * Both sides around `=` can have multiple items, as in `x y = 1 2`.
+
+When another command follows the compact form, the assignments are undone after the command is executed. This is called **temporary assignment**. The exact meaning of "undoing an assignment" is:
+
+* If a variable existed before, it reverts to its old value;
+
+* If not, its value becomes the empty string.
+
+The spacey form never functions as temporary assignments.
+
+Examples:
+
+```sh
+~> x=1 # compact assignment
+~> y = 2 # spacey assignment
+~> x=foo put $x # temporary assignment
+▶ foo
+~> put $x # value of $x reverted
+▶ 1
+~> z=bar put $z # temporary assignment, $z did not exist
+▶ bar
+~> put $z # value of $z is now the empty string
+▶ ''
+```
+
+Note that in `x=foo put $x`, when `put $x` executes `$x` already has the new value. This is not true for bash or zsh:
+
+```sh
+bash-4.4$ x=1
+bash-4.4$ x=2 echo $x
+1
+```
+
+## Mixing both forms
+
+If you put a compact assignment before a spacey one, the former is a temporary assignment:
+
+```sh
+~> x=1
+~> x=100 y = (+ 133 $x)
+~> put $x $y
+▶ 1
+▶ 233
+```
+
+## Rest variable
+
+If you don't know how many values the right-hand side has, you can capture them in a **rest variable**:
+
+```
+~> a b c @d = (range 10)
+~> put $a $b $c $d
+▶ 0
+▶ 1
+▶ 2
+▶ [3 4 5 6 7 8 9]
+```
+
+The rest variable must come last.
+
 # Control structures
 
 Due to restrictions of the shell syntax, keywords for control structures must appear at the beginning of a command invocation. For instance, in
