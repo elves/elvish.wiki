@@ -4,13 +4,19 @@ Whenever you ask me a question, I will explain to you, and then here (more forma
 
 # Literal syntax
 
-## String literals
+## String
 
 * Everything inside **single quotes** represent themselves. For instance, `'*\'` evaluates to `*\`. To write a single quote, double it: `'it''s'` evaluates to `it's`.
 
 * Within **double quotes**, there are **C-like** escape sequences starting with `\`. For instance, `"\n"` evaluates to a newline; `"\\"` evaluates to a backslash; `"\*"` is a syntax error because stars do not need escaping in double quotes.
 
-  There is no interpolation in double quotes. For instance, `"$USER"` evaluates to the string `$USER`
+  There is no interpolation in double quotes. For instance, `"$USER"` evaluates to the string `$USER`.
+
+## List
+
+## Map
+
+## Function
 
 # Wildcards
 
@@ -34,23 +40,27 @@ Elvish supports the following wildcards:
 
 * `?` matches one arbitrary character, e.g. `?.cc` matches `a.cc`;
 
-* `*` matches any number of arbitrary characters except `/`, e.g. `*.cc` matches `a.cc foo.cc`;
+* `*` matches any number of arbitrary characters except `/`, e.g. `*.cc` matches `a.cc` and `foo.cc`;
 
-* `**` matches any number of arbitrary characters, e.g. `**.cc` matches `a.cc foo.cc b/y.cc`.
+* `**` matches any number of arbitrary characters, e.g. `**.cc` matches `a.cc`, `foo.cc` and `b/y.cc`.
 
-None of them matches `.` at the beginning of filenames by default, e.g. `?x.conf` does not match `.x.conf`, `d/*.conf` does not match `d/.x.conf` and neither does `**.conf` match `d/.x.conf`.
+By default:
 
-When there is no match, an error is thrown.
+* None of them matches `.` at the beginning of filenames, e.g. `?x.conf` does not match `.x.conf`, `d/*.conf` does not match `d/.x.conf` and neither does `**.conf` match `d/.x.conf`.
+
+* When there is no match, an error is thrown.
+
+Both behaviors can be changed by a modifier.
 
 ## Modifiers
 
-Wildcards can be **modified** by indexing, e.g. `*[mod1 mod2]`. The modifiers are:
+Wildcards can be **modified** by indexing, e.g. `*[mod1 mod2]`. Possible modifiers are:
 
-* `match-hidden` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf ax.conf`.
+* `match-hidden` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf` and `ax.conf`.
 
-  It only changes the wildcard it immediately follows. For instance, `*[all]/*.conf` matches `d/ax.conf .d2/ax.conf`, but not `d/.x.conf .d2/.x.conf`.
+  It only changes the wildcard it immediately follows. For instance, `*[all]/*.conf` matches `d/ax.conf` and `.d2/ax.conf`, but neither `d/.x.conf` nor `.d2/.x.conf`.
 
-* Character matchers restricts the characters to match:
+* Character matchers restrict the characters to match:
 
   * Character sets, like `set:aeoiu`;
 
@@ -60,7 +70,7 @@ Wildcards can be **modified** by indexing, e.g. `*[mod1 mod2]`. The modifiers ar
 
   If you have multiple matchers, they are OR'ed.
 
-  Matchers do not match `.` at the beginning of filenames even if they do match `.`; use `match-hidden` explicitly. Nor does `?` or `*` match `/`.
+  Matchers do not match `.` at the beginning of filenames even if they do match `.`; use `match-hidden` explicitly. Nor does `?` or `*` matches `/`.
 
 * `nomatch-ok` tells elvish not to fail when there is no match for the wildcard pattern. For instance, `put bad*` will be an error, but `put bad*[nomatch-ok]` does exactly nothing.
 
@@ -72,12 +82,14 @@ Due to restrictions of the shell syntax, keywords for control structures must ap
 
 ```sh
 if true
-  then echo true
-  else echo false
+then echo true
+else echo false
 fi
 ```
 
-All the newlines are required (semicolons also works). Note that the above is not a common style; these days it is customary to put `then` on the same line as `if`, and `else` on its own line:
+All the newlines are required (semicolons also work).
+
+Also note that the following style is more common now:
 
 ```sh
 if true; then
