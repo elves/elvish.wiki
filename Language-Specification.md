@@ -213,7 +213,7 @@ Such commands can be recognized in their specifications in that they take a trai
 constantly a b c ...
 ```
 
-Takes any number of arguments `a b c ...`, and outputs a function `f`. The function takes no arguments and outputs `a b c ...`. Examples:
+Takes any number of arguments `a b c ...`, and outputs a function. The function takes no arguments and outputs `a b c ...` when called. Examples:
 
 ```
 ~> f=(constantly a b c)
