@@ -44,11 +44,23 @@ When there is no match, an error is thrown.
 
 ## Modifiers
 
-Wildcards can be **modified** by indexing, e.g. `*[all]`. The modifiers are:
+Wildcards can be **modified** by indexing, e.g. `*[mod1 mod2]`. The modifiers are:
 
 * `match-hidden` tells the wildcard to match `.` at the beginning of filenames, e.g. `*[all].conf` matches `.x.conf ax.conf`.
 
   It only changes the wildcard it immediately follows. For instance, `*[all]/*.conf` matches `d/ax.conf .d2/ax.conf`, but not `d/.x.conf .d2/.x.conf`.
+
+* Character matchers restricts the characters to match:
+
+  * Character sets, like `set:aeoiu`;
+
+  * Character ranges like `range:a-z` (including `z`) or `range:a~z` (excluding `z`);
+
+  * Character classes: `control`, `digit`, `graphic`, `letter`, `lower`, `mark`, `number`, `print`, `punct`, `space`, `symbol`, `title`, and `upper`. See the Is* functions [here](https://godoc.org/unicode) for their definitions.
+
+  If you have multiple matchers, they are OR'ed.
+
+  Matchers do not match `.` at the beginning of filenames even if they do match `.`; use `match-hidden` explicitly. Nor does `?` or `*` match `/`.
 
 * `nomatch-ok` tells elvish not to fail when there is no match for the wildcard pattern. For instance, `put bad*` will be an error, but `put bad*[nomatch-ok]` does exactly nothing.
 
