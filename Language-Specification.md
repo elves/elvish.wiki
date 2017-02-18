@@ -154,6 +154,8 @@ The rest variable must come last.
 
 # Control structures
 
+This section is not yet updated for the new syntax for control structures.
+
 Due to restrictions of the shell syntax, keywords for control structures must appear at the beginning of a command invocation. For instance, in
 
 ```sh
