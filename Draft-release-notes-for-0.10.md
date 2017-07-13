@@ -1,3 +1,5 @@
+This is a draft for the release notes of 0.10. When 0.10 is released, this page will be moved to https://elvish.io/blog/0.10-release-notes.html.
+
 # Breaking changes
 
 * The `$edit:completer` map is now known as `$edit:arg-completer`.
