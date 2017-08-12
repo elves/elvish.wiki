@@ -16,6 +16,8 @@ This is a draft for the release notes of 0.10. When 0.10 is released, this page 
 
 * The signature of the `splits` builtin has been changed. The separator used to be an option `sep` but is now the first argument. For instance, `splits &sep=: a:b:c` should now be written as `splits : a:b:c`.
 
+* Byte output from prompts now preserve newlines. For instance, if you have `edit:prompt = { echo haha }`, you will now have a trailing newline in the prompt, making your command appear on the next line. To fix this, simple replace `echo` with `print`, which does not print a trailing newline. ([#354](https://github.com/elves/elvish/issues/354))
+
 # Notable fixes and enhancements
 
 * An experimental custom listing mode (known as "narrow mode" for now) has been introduced and can be started with `edit:-narrow-read`. See eval/narrow.elv for example usages of this new mode.
@@ -48,3 +50,4 @@ This is a draft for the release notes of 0.10. When 0.10 is released, this page 
 
 * New `replaces` builtin for replacing strings. ([#463](https://github.com/elves/elvish/issues/463))
 
+* New `not-eq` builtin for not-equality.
