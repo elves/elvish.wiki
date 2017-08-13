@@ -18,6 +18,8 @@ This is a draft for the release notes of 0.10. When 0.10 is released, this page 
 
 * Byte output from prompts now preserve newlines. For instance, if you have `edit:prompt = { echo haha }`, you will now have a trailing newline in the prompt, making your command appear on the next line. To fix this, simple replace `echo` with `print`, which does not print a trailing newline. ([#354](https://github.com/elves/elvish/issues/354))
 
+* Support for using backquotes for output capture (e.g. ``echo uname is `uname` ``) has been removed. Use parentheses instead (e.g. `echo uname is (uname)`). Backquotes are repurposed for line continuation: a backquote followed by a newline is equivalent to a space. ([#417](https://github.com/elves/elvish/issues/417))
+
 # Notable fixes and enhancements
 
 * An experimental custom listing mode (known as "narrow mode" for now) has been introduced and can be started with `edit:-narrow-read`. See eval/narrow.elv for example usages of this new mode.
