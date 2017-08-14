@@ -53,3 +53,5 @@ This is a draft for the release notes of 0.10. When 0.10 is released, this page 
 * New `replaces` builtin for replacing strings. ([#463](https://github.com/elves/elvish/issues/463))
 
 * New `not-eq` builtin for not-equality.
+
+* New `drop` builtin.
